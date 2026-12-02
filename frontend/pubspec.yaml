@@ -1,0 +1,30 @@
+name: gubuk_food
+description: "Aplikasi Operasional dan Pemesanan UMKM Kuliner Gubuk Food - RPL SMK Taruna Bhakti"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http: ^1.2.1
+  shared_preferences: ^2.2.3
+  intl: ^0.19.0
+  image_picker: ^1.1.2
+
+dependency_overrides:
+  shared_preferences_foundation: 2.5.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
