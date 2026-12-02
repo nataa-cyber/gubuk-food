@@ -10,10 +10,25 @@ async function runSeed() {
   const user = process.env.DB_USER || 'root';
   const password = process.env.DB_PASSWORD || '';
   const dbName = process.env.DB_NAME || 'gubuk_food_db';
+  const sslConfig =
+    process.env.DB_SSL === 'true'
+      ? {
+          rejectUnauthorized: Boolean(process.env.DB_SSL_CA),
+          ...(process.env.DB_SSL_CA
+            ? { ca: process.env.DB_SSL_CA.replace(/\\n/g, '\n') }
+            : {})
+        }
+      : undefined;
 
   let initialConn;
   try {
-    initialConn = await mysql.createConnection({ host, port, user, password });
+    initialConn = await mysql.createConnection({
+      host,
+      port,
+      user,
+      password,
+      ...(sslConfig ? { ssl: sslConfig } : {})
+    });
     await initialConn.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`);
     console.log(`✅ Database '${dbName}' siap digunakan.`);
     await initialConn.end();
@@ -22,7 +37,14 @@ async function runSeed() {
     process.exit(1);
   }
 
-  const conn = await mysql.createConnection({ host, port, user, password, database: dbName });
+  const conn = await mysql.createConnection({
+    host,
+    port,
+    user,
+    password,
+    database: dbName,
+    ...(sslConfig ? { ssl: sslConfig } : {})
+  });
 
   try {
     // 1. Roles table

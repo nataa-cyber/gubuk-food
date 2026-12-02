@@ -63,10 +63,14 @@ app.use((req, res) => {
 // Error Handling Middleware
 app.use(errorHandler);
 
-// Jalankan Server
-app.listen(PORT, async () => {
-  console.log(`====================================================`);
-  console.log(`🍢 Gubuk Food REST API berjalan di http://localhost:${PORT}`);
-  console.log(`====================================================`);
-  await testConnection();
-});
+// Jalankan Server saat lokal (di Vercel dijalankan sebagai Serverless Function)
+if (!process.env.VERCEL) {
+  app.listen(PORT, async () => {
+    console.log(`====================================================`);
+    console.log(`🍢 Gubuk Food REST API berjalan di http://localhost:${PORT}`);
+    console.log(`====================================================`);
+    await testConnection();
+  });
+}
+
+module.exports = app;
